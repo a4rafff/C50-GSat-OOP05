@@ -383,71 +383,195 @@ namespace OopSessio2
 
             //a. Create one StandardShipment.
 
-            StandardShipment standard = new StandardShipment("Abc", "laptob", 3, 40, new DeliveryAddress(1, "elhlaly", "assuit"));
+            //StandardShipment standard = new StandardShipment("Abc", "laptob", 3, 40, new DeliveryAddress(1, "elhlaly", "assuit"));
 
-            //b. Create one ExpressShipment.
+            ////b. Create one ExpressShipment.
 
-            ExpressShipment express = new ExpressShipment("bcd", "iphone", 4, 50, new DeliveryAddress(2, "nasrcity", "cairo"), 10);
+            //ExpressShipment express = new ExpressShipment("bcd", "iphone", 4, 50, new DeliveryAddress(2, "nasrcity", "cairo"), 10);
 
-            //c.Create one InternationalShipment.
+            ////c.Create one InternationalShipment.
 
-            InternationalShipment International = new InternationalShipment("efg", "wallet", 5, 60, new DeliveryAddress(3, "gdfgdg", "gana"), 5, "africa");
+            //InternationalShipment International = new InternationalShipment("efg", "wallet", 5, 60, new DeliveryAddress(3, "gdfgdg", "gana"), 5, "africa");
 
-            //d. Add all shipments to the DeliveryCenter
+            ////d. Add all shipments to the DeliveryCenter
 
-            DeliveryCenter deliveryCenter = new DeliveryCenter("Store");
-            deliveryCenter.AddShipment(standard);
-            deliveryCenter.AddShipment(express);
-            deliveryCenter.AddShipment(International);
+            //DeliveryCenter deliveryCenter = new DeliveryCenter("Store");
+            //deliveryCenter.AddShipment(standard);
+            //deliveryCenter.AddShipment(express);
+            //deliveryCenter.AddShipment(International);
 
-            //e.Print all shipment details.
+            ////e.Print all shipment details.
 
-            Shipment[] shipment = new Shipment[] {
-            standard,
-            express,
-            International
-            };
-
-
-            deliveryCenter.PrintAllShipments();
-
-            //f. Print the tracking status of every shipment.
+            //Shipment[] shipment = new Shipment[] {
+            //standard,
+            //express,
+            //International
+            //};
 
 
-            deliveryCenter.PrintTrackingStatuses();
+            //deliveryCenter.PrintAllShipments();
+
+            ////f. Print the tracking status of every shipment.
 
 
-            // Print the insurance cost of every shipment.
-
-            deliveryCenter.PrintTrackingcost();
+            //deliveryCenter.PrintTrackingStatuses();
 
 
-            //h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+            //// Print the insurance cost of every shipment.
+
+            //deliveryCenter.PrintTrackingcost();
 
 
-            ITrackable[] trackables = new ITrackable[]
-                 {
-                   standard,
-                   express,
-                   International
-                 };
+            ////h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
 
 
-            deliveryCenter.PrintTrackingStatuses();
-
-            //Store the shipment objects in an IInsurable[] array and print their insurance values.
-
-
-            IInsurable[] insurables = new IInsurable[]
-                  {
-                    standard,
-                    express,
-                    International
-                  };
+            //ITrackable[] trackables = new ITrackable[]
+            //     {
+            //       standard,
+            //       express,
+            //       International
+            //     };
 
 
-            deliveryCenter.PrintTrackingcost();
-            #endregion 
+            //deliveryCenter.PrintTrackingStatuses();
+
+            ////Store the shipment objects in an IInsurable[] array and print their insurance values.
+
+
+            //IInsurable[] insurables = new IInsurable[]
+            //      {
+            //        standard,
+            //        express,
+            //        International
+            //      };
+
+
+            //deliveryCenter.PrintTrackingcost();
+            //#endregion 
+
+            #endregion
+
+
+
+            #region Theoretical Questions
+            /*
+             
+             Q1 Object Copying
+            
+            a) What happens when you assign one object variable to another object variable?
+
+            in this case copy refrence of object not real copy 
+
+            b) Does assigning one object to another create a new object? Explain.
+
+            No.Assigning one object to another does not create a new object. It copies the reference,
+
+
+            c) What is the difference between copying an object and copying its reference?
+             
+            copying object copy real data on Heap and copying refrence copy address in stack point to object on Heap 
+
+            ------------------------------------------------------------------------------------------------------------
+
+            Q2 Shallow Copy vs Deep Copy
+
+            a) What is a Shallow Copy?
+
+            shalow copy create new object on Heap contain the same value type and adreess of refrence type 
+
+
+            b) What is a Deep Copy?
+
+            creates a new object and also creates copies of all referenced objects inside it
+
+
+            c) What happens to reference-type members when a Shallow Copy is created?
+
+            Their references are copied, 
+
+
+            d) What happens to reference-type members when a Deep Copy is created?
+
+            in Deepcopy created a new refrence contain diffrence address point to the same data
+
+
+            e) Give one situation where Deep Copy would be safer than Shallow Copy.
+             
+
+            When copying a customer object that contains an address object Deep Copy is safer because changing the copied
+            customers address will not affect the original customers address. 
+
+            ------------------------------------------------------------------------------------------------------------
+
+
+            Q3 Static Members
+
+            a) What is a static field, and how is it different from an instance field?
+
+            Static Field: Belongs to the class itself and is shared among all objects of that class
+            Instance Field: Belongs to a specific object, and each object has its own copy of the field
+             
+            b) What is a static method? Can a static method directly access instance members?
+
+            A Static Method belongs to the class itself not to a specific object
+            No a static method cannot directly access instance members because they belong to an object It needs an object reference to access them
+
+            c) What is a static constructor, and when is it executed?
+
+            A Static Constructor initializes static members of a class It is executed automatically once before the class is first used
+
+            d) What is a static class? Can you create an object from a static class?
+
+            A Static Class is a class that contains only static members and cannot be instantiated
+            No, you cannot create an object from a static class
+
+
+            ------------------------------------------------------------------------------------------------------------
+
+            Q4 Extension Methods
+
+            a) What is an Extension Method?
+
+            An Extension Method is a static method that allows you to add new functionality to an existing type without modifying its original code
+
+            b) What keyword must be used in the first parameter of an extension method?
+
+            this
+
+            c) Where must an extension method be declared?
+
+            static class
+
+            d) Can an extension method access private members of the class it extends?
+
+            No
+
+            ------------------------------------------------------------------------------------------------------------
+
+
+            Q5 Partial Classes and Partial Methods
+            
+
+            a) What is a Partial Class?
+            
+            A Partial Class allows a class to be split into multiple files while all parts are combined into one class during compilation
+
+
+            b) Why would a developer split one class into multiple files?
+            
+            organize code and readability
+
+            c) What is a Partial Method?
+
+            A Partial Method is a method declared in one part of a partial class and implemented in another part of the same class
+
+            d) What happens if a declared partial method has no implementation?
+
+            If a partial method has no implementation the compiler removes its declaration and all calls to it
+
+            */
+
+            #endregion
 
         }
     }
