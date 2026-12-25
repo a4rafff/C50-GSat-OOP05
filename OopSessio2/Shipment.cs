@@ -1,6 +1,8 @@
-﻿namespace OopSessio2;
+﻿using System.Net.Http.Headers;
 
-internal abstract class Shipment
+namespace OopSessio2;
+
+internal abstract partial class Shipment
 {
 
     private string trackingCode;
@@ -10,6 +12,8 @@ internal abstract class Shipment
     private decimal deliveryFee;
 
     public DeliveryAddress Destination { get; set; }
+
+    public static int Count;
 
    
 
@@ -35,9 +39,24 @@ internal abstract class Shipment
         DeliveryFee = deliveryFee > 0 ? deliveryFee : 50;
 
         Destination = destination;
+
+        Count++;
     }
 
+    public static void GetTotalShipmentsCreated()
+    {
 
+         Console.WriteLine($"Total Shipments Created : {Count}");
+
+
+    }
+    static Shipment()
+    {
+       
+       Count = 0;
+       Console.WriteLine("Shipment System Initialized");
+
+    }
 
     public string TrackingCode
     {
@@ -122,6 +141,31 @@ internal abstract class Shipment
     {
         if (originalWeight > 0 && packingWeight >= 0)
             Weight = originalWeight + packingWeight;
+    }
+
+
+    public Shipment ShallowCopy() {
+
+        return (Shipment)this.MemberwiseClone();
+    }
+
+    public Shipment DeepCopy()
+    {
+
+        Shipment copy = (Shipment)this.MemberwiseClone();
+
+        copy.Destination = new DeliveryAddress(copy.Destination.number , copy.Destination.street , copy.Destination.city);
+
+        return copy;
+
+    }
+
+
+
+
+    partial void OnTrackingStatusChanged(string newStatus)
+    {
+        Console.WriteLine($"Tracking status changed to: {newStatus}");
     }
 
 }

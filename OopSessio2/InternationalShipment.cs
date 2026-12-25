@@ -34,8 +34,9 @@ internal class InternationalShipment : Shipment, ITrackable, IInsurable
     public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee , string destinationCountry) : base(trackingCode, description, weight, deliveryFee, destination)
     {
         CustomsFee = customsFee;
-        DestinationCountry = destinationCountry; 
+        DestinationCountry = destinationCountry;
 
+        Console.WriteLine("International Shipment Created");
     }
 
     public override void PrintShipment()

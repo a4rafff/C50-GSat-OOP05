@@ -1,5 +1,5 @@
 ﻿namespace OopSessio2;
-internal struct DeliveryAddress
+internal class DeliveryAddress
 {
 
     public string city;

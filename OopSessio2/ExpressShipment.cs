@@ -16,6 +16,7 @@ internal class ExpressShipment : Shipment, ITrackable , IInsurable
     public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
     {
         ExtraFee = extraFee;
+        Console.WriteLine("Express Shipment Created");
     }
 
     public override decimal EstimatedCost

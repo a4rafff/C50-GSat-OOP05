@@ -573,6 +573,87 @@ namespace OopSessio2
 
             #endregion
 
+
+            #region full ex
+
+           
+
+            StandardShipment standard01 = new StandardShipment("SH001", "laptob", 3, 40, new DeliveryAddress(1, "elhlaly", "assuit"));
+
+            ExpressShipment express = new ExpressShipment("SH002", "iphone", 4, 50, new DeliveryAddress(2, "nasrcity", "cairo"), 10);
+
+            InternationalShipment International = new InternationalShipment("SH003", "wallet", 5, 60, new DeliveryAddress(3, "gdfgdg", "gana"), 5, "africa");
+
+
+            
+
+            StandardShipment standard02 = standard01;
+
+            Console.WriteLine($"Original Shipment : {standard01.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {standard02.TrackingCode}");
+
+
+            Console.WriteLine($"Same Object : {ReferenceEquals(standard01, standard02)}");
+
+
+            StandardShipment standard03 = (StandardShipment)standard01.ShallowCopy();
+
+
+            Console.WriteLine($"Original Shipment Address : {standard01.Destination.city}");
+            Console.WriteLine($"Copied Shipment Address : {standard03.Destination.city}");
+
+            Console.WriteLine("Changing copied shipment address...");
+
+
+            standard03.Destination.city = "Cairo";
+
+            Console.WriteLine($"Original Shipment Address : {standard01.Destination.city}");
+            Console.WriteLine($"Copied Shipment Address :  {standard03.Destination.city}");
+
+
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(standard01.Destination, standard03.Destination)}");
+
+
+            StandardShipment standard04 = (StandardShipment)standard01.DeepCopy();
+
+
+            Console.WriteLine($"Original Shipment Address : {standard01.Destination.city}");
+            Console.WriteLine($"Copied Shipment Address : {standard04.Destination.city}");
+
+
+            standard04.Destination.city = "Aswan";
+
+            Console.WriteLine("Changing copied shipment address...");
+
+
+            Console.WriteLine($"Original Shipment Address : {standard01.Destination.city}");
+            Console.WriteLine($"Copied Shipment Address :  {standard04.Destination.city}");
+
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(standard01.Destination, standard04.Destination)}");
+
+
+            standard01.GetSummary();
+            express.GetSummary();
+            International.GetSummary();
+
+            Console.WriteLine($"{standard01.TrackingCode} Is Delivered : {standard01.IsDelivered()}");
+            Console.WriteLine($"{standard01.TrackingCode} Is Delivered : {International.IsDelivered()}");
+
+
+            standard01.UpdateTrackingStatus("Out For Delivery");
+
+
+            DeliveryUtilities.PrintSeparator();
+            DeliveryUtilities.PrintSystemTitle();
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment.GetTotalShipmentsCreated();
+
+
+            express.UpdateTrackingStatus("Delivered");
+
+            #endregion
+
         }
     }
 }
